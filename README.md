@@ -1,8 +1,6 @@
 # LunaDeskPet · 露娜喵桌宠
 
-做了个《三角洲行动》露娜主题的 Windows 小桌宠，顺便加了几种参考 Aimlabs 的鼠标瞄准训练。平时让露娜在桌面角落发呆、侦察、射箭，想练手感的时候开一局，练完还有高分和低分的装备梗。
-
-目前是 v0.2.4，属于个人同人小项目。没有联网功能，日常只显示文字气泡，不播放声音。
+《三角洲行动》露娜主题的 Windows 小桌宠，顺便加了几种参考 Aimlabs 的鼠标瞄准训练。平时让露娜在桌面角落发呆、侦察、射箭，想练手感的时候开一局，练完有分数评价。
 
 ![露娜日常互动与训练结算效果](docs/images/reactions.png)
 
@@ -33,24 +31,14 @@
 
 ## 露娜喵
 
-不用一直点她，桌宠也会自己在待机、打盹、侦察、射箭、小跑、持枪等状态之间切换。台词用独立气泡显示，比如：
+桌宠会自己在待机、打盹、侦察、射箭、小跑、持枪等状态之间切换。台词用独立气泡显示，比如：
 
 - 我的箭下没有秘密。
-- Where are you going?（程序内为 `where are you going?`）
+- Where are you going?
 - I'm watching~
 - 各方面看下来你都不行
 
 ![九种实际角色素材](docs/images/states.png)
-
-训练结束会根据百分制综合得分切换装备：
-
-| 得分 | 形态 | 台词 |
-| --- | --- | --- |
-| > 80 | 六头 + AW | 队友吃包不解释 / 豪到你了吗小妹妹 |
-| = 80 | 开心 | Nice! |
-| < 80 | 阿萨拉钢盔 + 野牛 | 我了我了卡了卡了 |
-
-两句高分台词随机选一句。日常无音频，训练结算的语音默认关闭，可在菜单开启本地合成语音，或自行放入有权使用的 WAV（见 `voices/说明.txt`）。不是游戏原声。
 
 ## 鼠标训练
 
@@ -72,32 +60,7 @@
 
 训练思路参考 [Aimlabs Aim Basics](https://aimlabs.com/articles/aimlabs/train-your-core-fundamentals-with-the-aimlabs-aim-basics-routine/) 和 [Horizontal Smoothness](https://aimlabs.com/articles/aimlabs/struggling-with-tracking-improve-your-horizontal-smoothness/)，也参考了 [Voltaic 入门跟枪资料](https://voltaic.gg/resources/precise-tracking?level=novice)。这是二维鼠标训练，并非 Aimlabs 原版任务、游戏内视角或官方评分。更多参数和计分方式见 [技术说明](docs/technical.md)。
 
-## 其他说明
-
-- 使用 C# / WinForms 和 Windows 分层窗口实现；素材是透明 PNG 和简单的状态切换，不是 Live2D 或完整逐帧动画。
-- 训练期间覆盖层用于接收鼠标输入；暂停、结算退出时才恢复正常操作。特殊置顶窗口、焦点抢占等情况下无法保证绝对拦截。首次请在空白记事本或计算器上测试，确认不会点到下方应用。
-- 默认不自启动，不需要管理员权限，不注入游戏，不联网。请遵守设备所在单位的软件使用规定。
-- 这是开发版，尚未完成系统性的 Windows 兼容性测试。本文图片为使用实际角色 PNG 制作的操作示意，并非实机截图。
-
-## 项目结构
-
-```text
-LunaDeskPet/
-├── LunaDeskPet.cs       # 程序源码
-├── assets/              # 角色素材与素材处理脚本
-├── docs/                # 操作示意图、技术说明
-├── voices/              # 可选结算语音的说明（没有附带音频）
-├── build.cmd            # 编译
-├── start.cmd            # 编译并启动
-├── test.cmd             # 编译并执行内置测试
-├── CHANGELOG.md         # 版本记录
-└── README.md
-```
 
 ## 关于素材和分享
 
 非官方同人项目，与《三角洲行动》、Aimlabs、Voltaic 无隶属或授权合作关系。角色和装备是基于同人参考图进行的 AI 辅助漫画化绘制，台词来自项目开发时提供的文本，未逐句核对游戏原声。项目未打包游戏原声。相关角色、名称、装备设计等权利归各自权利方。详见 [素材说明](ASSETS.md)。
-
-当前未添加开源许可证；代码公开与授予第三方修改、再分发权是不同的事。公开前请确认有权分享代码和相关素材，不要把未经许可的同人参考图、语音等重新分发。
-
-欢迎通过 Issues 交流使用体验、训练参数建议和遇到的问题（若仓库公开）。
