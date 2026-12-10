@@ -13,6 +13,12 @@
 5. Commit message 填 `Initial commit: LunaDeskPet v0.2.4`，提交到 main。回到 Code 页确认 README 和图片显示正确。如网页无法保留文件夹层级，改用下面的 Git 方法。
 6. 私有仓库测试无误、确认分享权限后，在 Settings → General → Danger Zone 的 Change repository visibility 将仓库改成 Public。
 
+## 更新已经存在的仓库和发行版
+
+1. 解压 `LunaDeskPet-v0.2.4-source-r1.zip`，在仓库根目录使用 `Add file → Upload files` 上传内部所有文件和子文件夹，保留路径并提交到 `main`。不要将 ZIP 文件本身上传到代码仓库。
+2. 如果已经发布 `v0.2.4`，可以编辑该 Release，删除旧 Windows ZIP 附件，再上传 `LunaDeskPet_v0.2.4_Windows-r1.zip`，更新说明后保存。旧 tag 指向的 GitHub 自动源码归档不会因此更新。
+3. 如果希望自动生成的 Source code (zip) 也包含最新 README 与图片，推荐在新提交上创建新 tag `v0.2.4-r1` 和新 Release，上传同一个新版 Windows ZIP。`r1` 仅表示文档及打包修订，程序仍为 v0.2.4。
+
 ## 方法二：Git 命令（以后更新更方便）
 
 先安装 Git for Windows（https://git-scm.com/download/win），创建一个空仓库，然后在解压目录空白处右键打开终端（PowerShell / Git Bash）。依次执行：
@@ -44,7 +50,7 @@ git push
 1. 仓库首页点击 Releases → Create a new release / Draft a new release。
 2. Choose a tag 输入 `v0.2.4`，选择创建新 tag，Target 为 main。
 3. 标题填 `LunaDeskPet v0.2.4`，正文复制本目录 `RELEASE_NOTES.md` 的内容。
-4. 上传 `LunaDeskPet-v0.2.4-source.zip` 作为附件。它是源码包，用户需要解压并运行 `start.cmd`，不是预编译 EXE。也可以使用 GitHub 自动生成的 Source code (zip)。
+4. 上传 `LunaDeskPet_v0.2.4_Windows-r1.zip` 作为附件。它是源码包，用户需要解压并运行 `start.cmd`，不是预编译 EXE。也可以使用 GitHub 自动生成的 Source code (zip)。
 5. 建议勾选 pre-release（开发测试版），确认说明和附件后发布。如果仍不确定素材公开权利，请保持私有。
 
 官方教程：[创建仓库](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository)、[上传文件](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository)、[管理 Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)。

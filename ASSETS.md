@@ -3,7 +3,7 @@
 - `assets/approved_sheet.png`：本项目开发过程中依据用户提供的露娜喵同人画风参考图制作的 AI 辅助九宫格；不是游戏官方原画。用户提供的参考图本身未打包。
 - `assets/*.png`（九种动作图）：由九宫格裁切和去除背景获得。`assets/pet.ico` 为桌宠图标。
 - `assets/extract_sprites.py`：用于重新处理九宫格。普通运行无需该脚本。
-- `docs/images/states.png`：项目现有透明素材预览。其余三张图片使用现有素材和源码中的界面内容重绘，为操作示意，不是 Windows 实机截图。
+- `docs/images/states.png`：项目现有透明素材预览。`docs/images/operation.png` 和 `docs/images/training.png` 使用现有素材及源码中的界面内容重绘；`docs/images/reactions.png` 为基于原结算示意图的 AI 辅助精简版。均为效果示意，不是 Windows 实机截图。
 - 日常台词来自开发过程提供的文本，未另外确认每句官方出处。
 - 没有附带游戏音频、官方游戏资源文件或 Aimlabs 程序。`voices/` 仅包含说明。
 
